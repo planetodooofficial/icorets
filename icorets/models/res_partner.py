@@ -5,21 +5,21 @@ class InheritResPartner(models.Model):
     _inherit = "res.partner"
 
     cust_alias_name = fields.Char("Alias Name", copy=False)
-    pan_number = fields.Char("PAN Number", compute="_compute_pan_number", inverse="_inverse_pan_number", store=True)
+    pan_number = fields.Char("PAN Number")
 
-    @api.depends('vat', 'l10n_in_pan_entity_id')
-    def _compute_pan_number(self):
-        for partner in self:
-            if hasattr(partner, 'l10n_in_pan_entity_id') and partner.l10n_in_pan_entity_id:
-                partner.pan_number = partner.l10n_in_pan_entity_id.name
-            elif partner.vat and len(partner.vat) >= 12:
-                partner.pan_number = partner.vat[2:12]
-            elif not partner.pan_number:
-                partner.pan_number = False
-
-    def _inverse_pan_number(self):
-        for partner in self:
-            pass
+    # @api.depends('vat', 'l10n_in_pan_entity_id')
+    # def _compute_pan_number(self):
+    #     for partner in self:
+    #         if hasattr(partner, 'l10n_in_pan_entity_id') and partner.l10n_in_pan_entity_id:
+    #             partner.pan_number = partner.l10n_in_pan_entity_id.name
+    #         elif partner.vat and len(partner.vat) >= 12:
+    #             partner.pan_number = partner.vat[2:12]
+    #         elif not partner.pan_number:
+    #             partner.pan_number = False
+    #
+    # def _inverse_pan_number(self):
+    #     for partner in self:
+    #         pass
 
     @api.model
     def _name_search(self, name='', domain=None, operator='ilike', limit=100, order=None):
