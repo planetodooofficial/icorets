@@ -94,7 +94,7 @@ class SaleOrder(models.Model):
                 col += 1
                 sheet.write(row, col, line.price_unit or 0.0, table_cell_format_right)
                 col += 1
-                tax_ids = ', '.join(line.taxes_id.mapped('name'))
+                tax_ids = ', '.join(line.tax_ids.mapped('name'))
                 sheet.write(row, col, tax_ids or '', table_cell_format_left)
                 col += 1
                 sheet.write(row, col, line.product_qty or 0.0, table_cell_format_right)

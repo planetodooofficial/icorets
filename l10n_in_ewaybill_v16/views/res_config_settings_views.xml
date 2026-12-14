@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_l10n_in_ewaybill" model="ir.ui.view">
+    <field name="name">res.config.settings.form.inherit.l10n_in_ewaybill</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <block id="invoicing_settings" position="inside">
+        <setting id="l10n_in_ewaybill_v16_setting" string="E-Way Bill (multi GSTIN)" invisible="country_code != 'IN'"
+                 help="Upload Invoice and Stock transfer to E-WAY BILL SYSTEM">
+            <button name="%(l10n_in_ewaybill_generate_token_wizard_action)d" type="action" class="btn btn-link">
+                <i class="fa fa-fw fa-arrow-right"/>Setup E-way System
+            </button>
+        </setting>
+      </block>
+    </field>
+  </record>
+</odoo>

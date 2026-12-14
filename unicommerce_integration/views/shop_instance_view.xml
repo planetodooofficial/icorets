@@ -4,14 +4,14 @@
         <field name="name">shop.instance.list</field>
         <field name="model">shop.instance</field>
         <field name="arch" type="xml">
-            <tree string="Shop Instance">
+            <list string="Shop Instance">
                 <field name="name"/>
                 <field name="shop_url"/>
                 <field name="username" string="Username"/>
                 <field name="password" string="Password" password="True"/>
                 <field name="auth_bearer" password="True"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
     <!-- Form View   -->
@@ -30,20 +30,50 @@
                     <button name="fetch_missing_orders" string="Fetch Missing Orders" type="object" class="oe_highlight"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(unicommerce_integration.action_shop_import_logs)d"
+                                type="action"
+                                class="oe_stat_button"
+                                icon="fa-list-alt"
+                                context="{'search_default_shop_id': id, 'default_shop_id': id}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Import Logs</span>
+                            </div>
+                        </button>
+                    </div>
                     <group>
                         <field name="name"/>
                         <field name="shop_url" widget="url"/>
                         <field name="username"/>
                         <field name="password" password="True"/>
                         <field name="auth_bearer" password="True"/>
+                        <field name="default_facility_code"/>
+                        <field name="fetch_per_facility"/>
                         <field name="update_time" groups="base.group_no_one"/>
                         <field name="last_import_date"/>
                         <field name="active"/>
                     </group>
                     <notebook>
+                        <page string="Facility / Branch Mappings" name="facility_mappings">
+                            <field name="facility_mapping_ids">
+                                <list string="Facility / Branch Mappings" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="facility_code"/>
+                                    <field name="name"/>
+                                    <field name="company_id"/>
+                                    <field name="warehouse_id" options="{'no_create': True}"/>
+                                    <field name="location_id" options="{'no_create': True}"/>
+                                    <field name="sale_journal_id" options="{'no_create': True}"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <!-- Hidden to prevent slow form loading when logs are large -->
+                    <!-- <notebook>
                         <page string="Import Logs">
                             <field name="shop_import_logs_ids" nolabel="1">
-                                <tree string="Import Logs" decoration-success="state == 'success'"
+                                <list string="Import Logs" decoration-success="state == 'success'"
                                       decoration-warning="state == 'exception'" limit="10">
                                     <field name="state" optional="hide"/>
                                     <field name="shop_id"/>
@@ -51,15 +81,12 @@
                                     <field name="start_date"/>
                                     <field name="end_date"/>
                                     <field name="count"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
-                    </notebook>
+                    </notebook> -->
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids" groups="base.group_user"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -67,7 +94,7 @@
     <record id="action_shop_instance" model="ir.actions.act_window">
         <field name="name">Shop Instance</field>
         <field name="res_model">shop.instance</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="oe_view_nocontent_create">
                 Click to create a new shop instance.

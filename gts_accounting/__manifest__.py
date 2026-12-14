@@ -1,30 +1,17 @@
-
+# -*- coding: utf-8 -*-
+# Odoo 19 compatibility shell.
+# Functionality and all its fields were merged into gts_account for Odoo 19.
+# Kept under the same technical name so the upgraded database keeps the module
+# installed (no "inconsistent states" error) and its records/columns are preserved.
+# Original v16 code: icorets_v16/gts_accounting
 {
-    'name': 'GTS Accounting',
-    'version': '16.0',
-    'summary': 'GTS Sales',
-    'description': 'Partner Ledger Report',
-    'author': 'Geotechnosoft',
-    'maintainer': 'Geotechnosoft',
-    'company': 'Geotechnosoft',
-    'website': 'https://planet-odoo.com/',
-    'depends': ['base', 'account_reports', 'account','mail', 'icorets'],
-    'category': 'Accounting',
-    'demo': [],
-    'data': [
-            'security/ir.model.access.csv',
-            'data/mail_template_view.xml',
-            'data/partner_ledger.xml',
-            'wizard/upload_document_view.xml',
-            'views/account_move_view.xml',
-            'views/account_move_line_view.xml',
-            'views/account_account_view.xml',
-             ],
-    'installable': True,
-    'images': [],
-    'qweb': [],
-
-    'license': 'AGPL-3',
+    'name': 'gts_accounting (v19 compatibility)',
+    'version': '19.0.1.0.0',
+    'author': 'Planet Odoo',
+    'category': 'Hidden',
+    'depends': ['gts_account'],
+    'data': [],
     'installable': True,
     'auto_install': False,
+    'license': 'LGPL-3',
 }

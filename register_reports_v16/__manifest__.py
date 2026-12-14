@@ -1,35 +1,17 @@
-
+# -*- coding: utf-8 -*-
+# Odoo 19 compatibility shell.
+# Report wizards only (no stored business data).
+# Kept under the same technical name so the upgraded database keeps the module
+# installed (no "inconsistent states" error) and its records/columns are preserved.
+# Original v16 code: icorets_v16/register_reports_v16
 {
-    'name': 'Accounting Reports',
-    'version': '14.0',
-    'summary': 'Accounting Reports',
-    'description': 'Partner Ledger Report',
+    'name': 'register_reports_v16 (v19 compatibility)',
+    'version': '19.0.1.0.0',
     'author': 'Planet Odoo',
-    'maintainer': 'Planetodoo',
-    'company': 'PlanetOdoo',
-    'website': 'https://planet-odoo.com/',
-    'depends': ['base','account_reports','account','po_accounting_v16', 'stock'],
-    'category': 'Accounting',
-    'demo': [],
-    'data': [
-            'security/ir.model.access.csv',
-            'views/partner_ledger_views.xml',
-            'report/report_actions.xml',
-            'wizard/stock_register_view.xml',
-            # 'wizard/stock_location_wise_view.xml',
-
-            # 'views/ledger_confirmation.xml',
-
-
-             ],
-    'installable': True,
-    'images': ['static/description/logo'],
-    'qweb': [],
-    'assets': { 'web.assets_backend': [
-            'register_reports_v16/static/src/css/style.css',]
-
-    },
-    'license': 'AGPL-3',
+    'category': 'Hidden',
+    'depends': ['account', 'stock', 'po_accounting_v16'],
+    'data': [],
     'installable': True,
     'auto_install': False,
+    'license': 'LGPL-3',
 }

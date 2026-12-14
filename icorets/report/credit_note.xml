@@ -40,7 +40,7 @@
         <field name="report_name">icorets.credit_tax_invoice_forms</field>
         <field name="report_file">icorets.credit_tax_invoice_forms</field>
         <field name="print_report_name">(object.name or '').replace('/','_')</field>
-        <field name="paperformat_id" ref="icorets.paperformat_debit"/>
+        <field name="paperformat_id" ref="icorets.paperformat_credit"/>
         <field name="binding_model_id" ref="account.model_account_move"/>
     </record>
 
@@ -85,7 +85,7 @@
                                     <t t-esc="o.gstin_id.country_id.name"/>
                                     <br/>
                                     <strong>GST Number</strong> <t t-esc="o.gstin_id.vat"/><br/>
-                                    <strong>PAN Number</strong> <t t-esc="o.gstin_id.x_studio_pan"/>
+                                    <strong>PAN Number</strong> <t t-esc="o.gstin_id.pan_number"/>
                             </td>
                             <td style="border:1px solid black;" rowspan="4">
 
@@ -176,7 +176,7 @@
                                     <t t-esc="o.partner_id.country_id.name"/>
                                     <br/>
                                     <strong>GST Number</strong> <t t-esc="o.partner_id.vat"/><br/>
-                                    <strong>PAN Number</strong> <t t-esc="o.partner_id.x_studio_pan"/>
+                                    <strong>PAN Number</strong> <t t-esc="o.partner_id.pan_number"/>
                             </td>
                             <td style="border:1px solid black" rowspan="4">
                                  <t t-if="o.dispatch_partner_id">
@@ -405,6 +405,7 @@
                                 <table class="table table-sm" style="page-break-inside: avoid;">
                                     <!-- Tax totals -->
                                     <t t-set="tax_totals" t-value="o.tax_totals"/>
+                                    <t t-set="currency" t-value="o.currency_id"/>
                                     <t t-call="account.document_tax_totals"/>
                                 </table>
                             </div>

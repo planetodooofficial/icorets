@@ -13,13 +13,13 @@ class InheritSaleOrder(models.Model):
             purchase_order = self.env['purchase.order'].search([('sale_order_id', '=', record.id)])
             if record.state == 'sale' and record.partner_id.is_gstin and not purchase_order:
                 lst = list()
-                for line in self.order_line:
+                for line in record.order_line:
                     po_line = line.prepare_purchase_order_line()
                     lst.append((0, 0, po_line))
                 customer_journal_id = self.env['account.journal'].search([('type', '=', 'purchase'),
-                                                                          ('l10n_in_gstin_partner_id', '=', self.partner_id.id),
+                                                                          ('l10n_in_gstin_partner_id', '=', record.partner_id.id),
                                                                           ('interbranch', '=', True)], limit=1)
-                vendor_id = self.l10n_in_journal_id.l10n_in_gstin_partner_id
+                vendor_id = (record.journal_id or record.l10n_in_journal_id).l10n_in_gstin_partner_id
                 purchase_order = self.env['purchase.order'].create({
                     'partner_id': vendor_id.id,
                     'company_id': record.company_id.id,
@@ -32,13 +32,13 @@ class InheritSaleOrder(models.Model):
                     'payment_term_id': record.payment_term_id.id,
                     'warehouse_id': record.warehouse_id.id,
                     'user_id': record.user_id.id,
-                    'l10n_in_gst_treatment': record.l10n_in_gst_treatment,
                     'fiscal_position_id': record.fiscal_position_id.id,
                     'order_line': lst,
                 })
-                purchase_order.update({'sale_order_id': self.id})
-                self.update({'purchase_order_id': purchase_order.id})
+                purchase_order.update({"sale_order_id": record.id})
+                record.update({"purchase_order_id": purchase_order.id})
                 purchase_order.button_confirm()
+        return res
 
     def open_purchase_order(self):
         self.ensure_one()
@@ -62,10 +62,10 @@ class InheritSaleOrderLine(models.Model):
             'article_code': self.article_code,
             'name': self.name,
             'product_id': self.product_id.id,
-            'product_uom': self.product_uom.id,
+            'product_uom_id': self.product_uom_id.id,
             'product_qty': self.product_uom_qty,
             'price_unit': self.price_unit,
             'hsn_id': self.hsn_id.id,
-            'taxes_id': [Command.set(self.tax_id.ids)],
+            'tax_ids': [Command.set(self.tax_ids.ids)],
         }
         return res

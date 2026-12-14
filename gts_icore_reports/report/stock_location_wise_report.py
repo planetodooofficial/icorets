@@ -4,6 +4,7 @@ import string
 
 class StockRegisterReport(models.AbstractModel):
     _name = "report.gts_icore_reports.stock_location_wise_excel"
+    _description = "Stock Location Wise Excel Report"
     _inherit = "report.report_xlsx.abstract"
 
     def generate_xlsx_report(self, workbook, data, report):
@@ -148,14 +149,25 @@ class StockRegisterReport(models.AbstractModel):
             worksheet.write(row, 29, ''.join(
                 [str(x) for x in search_product.taxes_id.name]) if search_product.taxes_id else '' or ' ', )
 
-            stock_valuation = self.env['stock.valuation.layer'].search(
-                [('product_id', '=', search_product.id), ('create_date', '<', report.from_date)])
-            total_qty = sum(stock_valuation.mapped('quantity'))
-            total_val = sum(stock_valuation.mapped('value'))
-            if total_qty > 0:
-                average_value = round(total_val/total_qty)
+            stock_moves = self.env['stock.move'].search([
+                ('product_id', '=', search_product.id),
+                ('state', '=', 'done'),
+                ('date', '<', report.from_date),
+            ])
+            incoming_moves = stock_moves.filtered(
+                lambda m: m.is_in or (m.location_id.usage != 'internal' and m.location_dest_id.usage == 'internal')
+            )
+            rem_qty = sum(incoming_moves.mapped('remaining_qty'))
+            rem_val = sum(incoming_moves.mapped('remaining_value'))
+            if rem_qty > 0 and rem_val > 0:
+                average_value = round(rem_val / rem_qty)
             else:
-                average_value = 0
+                total_qty = sum(incoming_moves.mapped('quantity'))
+                total_val = sum(abs(m.value) for m in incoming_moves)
+                if total_qty > 0 and total_val > 0:
+                    average_value = round(total_val / total_qty)
+                else:
+                    average_value = round(search_product.standard_price or 0)
             worksheet.write(row, 30, average_value or 0, )
             col = 31
 
@@ -466,29 +478,30 @@ class StockRegisterReport(models.AbstractModel):
                 [('id', 'in', sales_inv_credit_notes.ids)],
                 ['product_id', 'quantity', 'price_subtotal', 'price_total'],
                 ['product_id'])
-            sales_inv_credit_by_product = {data['product_id'][0]: [data['quantity'], data['price_subtotal'],
-                                                                   data['price_total']] for data in
-                                           sales_inv_credit_qty}
-
-            valuations = self.env['stock.valuation.layer'].search(
-                [('product_id.categ_id.id', 'in', category),
-                 ('create_date', '>=', report_data.from_date),
-                 ('create_date', '<=', report_data.to_date),
-                 ])
-
-            # valuations_qty = valuations.read_group(
-            #     [('id', 'in', valuations.ids)],
-            #     ['product_id', 'quantity', 'unit_cost', 'value'],
-            #     ['product_id'])
-            # print("----valuations_qty-----", valuations_qty)
-            valuation_by_product = {
-                svl_pro.id: [
-                    abs(sum(valuations.filtered(lambda svl: svl.product_id.id == svl_pro.id).mapped('quantity'))),
-                    abs(sum(valuations.filtered(lambda svl: svl.product_id.id == svl_pro.id).mapped('unit_cost'))),
-                    abs(sum(valuations.filtered(lambda svl: svl.product_id.id == svl_pro.id).mapped('value')))
-                ]
-                for svl_pro in valuations.mapped('product_id')
+            sales_inv_credit_by_product = {
+                data['product_id'][0]: [data['quantity'], data['price_subtotal'], data['price_total']]
+                for data in sales_inv_credit_qty
             }
+
+            stock_moves = self.env['stock.move'].search([
+                ('product_id.categ_id.id', 'in', category),
+                ('state', '=', 'done'),
+                ('date', '>=', report_data.from_date),
+                ('date', '<=', report_data.to_date),
+            ])
+            valuation_by_product = {}
+            for svl_pro in stock_moves.mapped('product_id'):
+                pro_moves = stock_moves.filtered(
+                    lambda m: m.product_id.id == svl_pro.id and (
+                        m.is_in or (m.location_id.usage != 'internal' and m.location_dest_id.usage == 'internal')
+                    )
+                )
+                if not pro_moves:
+                    pro_moves = stock_moves.filtered(lambda m: m.product_id.id == svl_pro.id)
+                pro_qty = abs(sum(pro_moves.mapped('quantity')))
+                pro_val = abs(sum(m.value for m in pro_moves))
+                pro_unit_cost = (pro_val / pro_qty) if pro_qty > 0 and pro_val > 0 else (svl_pro.standard_price or 0)
+                valuation_by_product[svl_pro.id] = [pro_qty, pro_unit_cost, pro_val]
 
             # final dictinry
             all_keys = set().union(purchase_bills_qty_by_product, purchase_debit_qty_by_product,

@@ -10,7 +10,7 @@
 
     <menuitem id="action_run_update_invoice_partner"
               name="Update Invoice Partner"
-              parent="account.sale_menu_root"
+              parent="account.menu_finance_receivables"
               action="gts_sale.server_action_update_invoice_partner"
               sequence="110"/>
 

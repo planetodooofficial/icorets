@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="gstr_reconciliation_form" model="ir.ui.view">
+            <field name="name">gstr.reconciliation.form</field>
+            <field name="model">gstr.reconciliation</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="GSTR Reconciliation">
+                    <header>
+                    </header>
+                    <sheet>
+                        <h1>
+                            <field name="name" class="oe_inline" readonly='1'/>
+                        </h1>
+                        <group>
+                            <group col="2">
+                                <field name="reco_type"/>
+                                <field name="from_period_id" required="1"/>
+                                <field name="to_period_id" required="1"/>
+                                <field name="journal_id" invisible="1"/>
+                                <field name="ref"/>
+                                <field name="journal_ids" widget="many2many_tags" options="{'no_open': True, 'no_edit': True, 'no_create': True}" invisible="reco_type not in ('gstr1', 'gstr2')" />
+                            </group>
+                            <group>
+                                <field name="company_id" readonly="1"/>
+                                <field name="reconciled_inv"/>
+                                <field name="missing_odoo"/>
+                                <field name="missing_file"/>
+                                <!--                                <field name="partial_matched"/>-->
+                            </group>
+                        </group>
+                        <button name="%(upload_gstr_reco_action_wizard)d" string="Upload File" type="action" class="btn-success" style="margin-right:5px;margin-bottom:5px;" icon="fa-get-pocket" />
+                        <notebook>
+                            <page id="b2b_moves" string="B2B">
+                                <group>
+                                    <group>
+                                        <button name="print_gstr_data" string="Print" type="object" class="btn-primary" context="{'inv_type':'b2b'}"/>
+                                    </group>
+                                    <group invisible="not b2b_xlx">
+                                        <field name="b2b_filename" invisible="1"/>
+                                        <field name="b2b_xlx" filename="b2b_filename" colspan="4"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page id="b2b_reconciled_moves_tab" string="Reconciled Invoice">
+                                        <field name="b2b_reconciled_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="file_invoice"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <field name="diff_amt"/>
+                                                <field name="b2b_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="b2b_file_missing_moves_tab" string="INV Missing In File">
+                                        <field name="b2b_file_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="b2b_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="b2b_odoo_missing_moves_tab" string="Missing In Odoo">
+                                        <field name="b2b_odoo_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <!--                                        <field name="move_id"/>-->
+                                                <!--                                        <field name="inv_date"/>-->
+                                                <field name="file_invoice"/>
+                                                <field name="partner_id"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <!--                                        <field name="inv_amt"/>-->
+                                                <!--                                        <field name="diff_amt"/>-->
+                                                <field name="b2b_gstr_reco_id" invisible="1"/>
+                                                <!--                                        <button name="action_reconcile_recorde" type="object" string="Reconcile" class="btn btn-link" icon="fa-history" />-->
+                                            </list>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page id="b2ba_moves" string="B2BA">
+                                <group>
+                                    <group>
+                                        <button name="print_gstr_data" string="Print" type="object" class="btn-primary" context="{'inv_type':'b2ba'}"/>
+                                    </group>
+                                    <group cols="4" invisible="not b2ba_xlx">
+                                        <field name="b2ba_filename" invisible="1"/>
+                                        <field name="b2ba_xlx" filename="b2ba_filename" colspan="4"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page id="b2ba_reconciled_moves_tab" string="Reconciled Invoice">
+                                        <field name="b2ba_reconciled_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="file_invoice"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <field name="diff_amt"/>
+                                                <field name="b2ba_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="b2ba_file_missing_moves_tab" string="INV Missing In File">
+                                        <field name="b2ba_file_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="b2ba_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="b2ba_odoo_missing_moves_tab" string="Missing In Odoo">
+                                        <field name="b2ba_odoo_missing_moves" options="{ 'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <!--                                        <field name="move_id"/>-->
+                                                <!--                                        <field name="inv_date"/>-->
+                                                <field name="file_invoice"/>
+                                                <field name="partner_id"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <!--                                        <field name="inv_amt"/>-->
+                                                <!--                                        <field name="diff_amt"/>-->
+                                                <field name="b2ba_gstr_reco_id" invisible="1"/>
+                                                <!--                                        <button name="action_reconcile_recorde" type="object" string="Reconcile" class="btn btn-link" icon="fa-history" />-->
+                                            </list>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+
+                            <page id="cdn_moves" string="CDNR">
+                                <group>
+                                    <group>
+                                        <button name="print_gstr_data" string="Print" type="object" class="btn-primary" context="{'inv_type':'cdn'}"/>
+                                    </group>
+                                    <group cols="4" invisible="not cdn_xlx">
+                                        <field name="cdn_filename" invisible="1"/>
+                                        <field name="cdn_xlx" filename="cdn_filename" colspan="4"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page id="cdn_reconciled_moves_tab" string="Reconciled Invoice">
+                                        <field name="cdn_reconciled_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="file_invoice"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <field name="diff_amt"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="cdn_file_missing_moves_tab" string="INV Missing In File">
+                                        <field name="cdn_file_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="cdn_odoo_missing_moves_tab" string="Missing In Odoo">
+                                        <field name="cdn_odoo_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <!--                                        <field name="move_id"/>-->
+                                                <!--                                        <field name="inv_date"/>-->
+                                                <field name="file_invoice"/>
+                                                <field name="partner_id"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <!--                                        <field name="inv_amt"/>-->
+                                                <!--                                        <field name="diff_amt"/>-->
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                                <!--                                        <button name="action_reconcile_recorde" type="object" string="Reconcile" class="btn btn-link" icon="fa-history" />-->
+                                            </list>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page id="cdnra_moves" string="CDNRA">
+                                <group>
+                                    <group>
+                                        <button name="print_gstr_data" string="Print" type="object" class="btn-primary" context="{'inv_type':'cdn'}"/>
+                                    </group>
+                                    <group cols="4" invisible="not cdn_xlx">
+                                        <field name="cdn_filename" invisible="1"/>
+                                        <field name="cdn_xlx" filename="cdn_filename" colspan="4"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page id="cdnra_reconciled_moves_tab" string="Reconciled Invoice">
+                                        <field name="cdn_reconciled_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="file_invoice"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <field name="diff_amt"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="cdnra_file_missing_moves_tab" string="INV Missing In File">
+                                        <field name="cdn_file_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="cdnra_odoo_missing_moves_tab" string="Missing In Odoo">
+                                        <field name="cdn_odoo_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <!--                                        <field name="move_id"/>-->
+                                                <!--                                        <field name="inv_date"/>-->
+                                                <field name="file_invoice"/>
+                                                <field name="partner_id"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <!--                                        <field name="inv_amt"/>-->
+                                                <!--                                        <field name="diff_amt"/>-->
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                                <!--                                        <button name="action_reconcile_recorde" type="object" string="Reconcile" class="btn btn-link" icon="fa-history" />-->
+                                            </list>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page id="isd_moves" string="ISD">
+                                <group>
+                                    <group>
+                                        <button name="print_gstr_data" string="Print" type="object" class="btn-primary" context="{'inv_type':'cdn'}"/>
+                                    </group>
+                                    <group cols="4" invisible="not cdn_xlx">
+                                        <field name="cdn_filename" invisible="1"/>
+                                        <field name="cdn_xlx" filename="cdn_filename" colspan="4"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page id="isd_reconciled_moves_tab" string="Reconciled Invoice">
+                                        <field name="cdn_reconciled_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="file_invoice"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <field name="diff_amt"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="isd_file_missing_moves_tab" string="INV Missing In File">
+                                        <field name="cdn_file_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="isd_odoo_missing_moves_tab" string="Missing In Odoo">
+                                        <field name="cdn_odoo_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <!--                                        <field name="move_id"/>-->
+                                                <!--                                        <field name="inv_date"/>-->
+                                                <field name="file_invoice"/>
+                                                <field name="partner_id"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <!--                                        <field name="inv_amt"/>-->
+                                                <!--                                        <field name="diff_amt"/>-->
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                                <!--                                        <button name="action_reconcile_recorde" type="object" string="Reconcile" class="btn btn-link" icon="fa-history" />-->
+                                            </list>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page id="impg_moves" string="IMPG">
+                                <group>
+                                    <group>
+                                        <button name="print_gstr_data" string="Print" type="object" class="btn-primary" context="{'inv_type':'cdn'}"/>
+                                    </group>
+                                    <group cols="4" invisible="not cdn_xlx">
+                                        <field name="cdn_filename" invisible="1"/>
+                                        <field name="cdn_xlx" filename="cdn_filename" colspan="4"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page id="impg_reconciled_moves_tab" string="Reconciled Invoice">
+                                        <field name="cdn_reconciled_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="file_invoice"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <field name="diff_amt"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="impg_file_missing_moves_tab" string="INV Missing In File">
+                                        <field name="cdn_file_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <field name="move_type"/>
+                                                <field name="move_id"/>
+                                                <field name="partner_id"/>
+                                                <field name="inv_date"/>
+                                                <field name="inv_amt"/>
+                                                <field name="currency_id"/>
+<!--                                                <field name="invoice_type"/>-->
+                                                <field name="state"/>
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </page>
+                                    <page id="impg_odoo_missing_moves_tab" string="Missing In Odoo">
+                                        <field name="cdn_odoo_missing_moves" options="{'no_open': True,'no_edit': True, 'no_create': True}">
+                                            <list create="0" edit="0" delete="0">
+                                                <!--                                        <field name="move_id"/>-->
+                                                <!--                                        <field name="inv_date"/>-->
+                                                <field name="file_invoice"/>
+                                                <field name="partner_id"/>
+                                                <field name="file_vendor"/>
+                                                <field name="file_date"/>
+                                                <field name="file_amt"/>
+                                                <!--                                        <field name="inv_amt"/>-->
+                                                <!--                                        <field name="diff_amt"/>-->
+                                                <field name="cdn_gstr_reco_id" invisible="1"/>
+                                                <!--                                        <button name="action_reconcile_recorde" type="object" string="Reconcile" class="btn btn-link" icon="fa-history" />-->
+                                            </list>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="gstr_reconciliation_tree" model="ir.ui.view">
+            <field name="name">gstr.reconciliation.tree</field>
+            <field name="model">gstr.reconciliation</field>
+            <field name="arch" type="xml">
+                <list string="GSTR Reconciliation" default_order="create_date desc">
+                    <field name="name"/>
+                    <field name="create_date" />
+                    <field name="from_period_id" />
+                    <field name="to_period_id"/>
+                    <field name="journal_id" invisible="1"/>
+                    <field name="journal_ids" invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="gstr_reconciliation_filter" model="ir.ui.view">
+            <field name="name">gstr.reconciliation.select</field>
+            <field name="model">gstr.reconciliation</field>
+            <field name="arch" type="xml">
+                <search string="GSTR Reconciliation">
+                    <field name="name" string="Reconciliation No" filter_domain="[('name','ilike',self)]"/>
+                    <group>
+                        <filter string="Journal" name="filter_by_journal"  context="{'group_by':'journal_ids'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="gstr_reconciliation_action_gst" model="ir.actions.act_window">
+            <field name="name">GSTR1 Reconciliation</field>
+            <field name="res_model">gstr.reconciliation</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="gstr_reconciliation_tree"/>
+            <field name="search_view_id" ref="gstr_reconciliation_filter"/>
+            <field name="domain">[('reco_type', '=', 'gstr1')]</field>
+            <field name="context">{'default_reco_type': 'gstr1','search_default_filter_by_journal':1}</field>
+        </record>
+
+        <record id="gstr2_reconciliation_action_gst" model="ir.actions.act_window">
+            <field name="name">GSTR2 Reconciliation</field>
+            <field name="res_model">gstr.reconciliation</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="gstr_reconciliation_tree"/>
+            <field name="search_view_id" ref="gstr_reconciliation_filter"/>
+            <field name="domain">[('reco_type', '=', 'gstr2')]</field>
+            <field name="context">{'default_reco_type': 'gstr2','search_default_filter_by_journal':1}</field>
+        </record>
+
+        <menuitem id="menu_reconcilliation" name="Reconciliation" parent="gst_invoice_v16.gst_parent_menu" sequence="2"/>
+        <menuitem id="menu_gstr_reconcilliation" name="GSTR1 Reconciliations" parent="menu_reconcilliation" action="gstr_reconciliation_action_gst" sequence="1"/>
+        <menuitem id="menu_gstr2_reconcilliation" name="GSTR2 Reconciliations" parent="menu_reconcilliation" action="gstr2_reconciliation_action_gst" sequence="2"/>
+
+    </data>
+</odoo>

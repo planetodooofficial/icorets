@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="einv_account_move_form" model="ir.ui.view">
+        <field name="name">einv_account_move_form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="open_config_wiz" type="object" string="Submit E-Invoice"
+                        invisible="state != 'posted' or l10n_in_edi_status in ('sent', 'cancelled') or not is_submit_einvoice"/>
+                <button name="cancel_einvoice" type="object" string="Cancel E-Invoice"
+                        invisible="state != 'posted' or l10n_in_edi_status != 'sent'"/>
+            </xpath>
+            <!-- v16: hid standard cancel/abandon buttons and the EDI info banner; not needed with the Odoo 19 e-invoice flow
+            <xpath expr="//button[@name='button_cancel_posted_moves']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_abandon_cancel_posted_posted_moves']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@class='alert alert-info']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            -->
+            <xpath expr="//page[@id='other_tab']" position="inside">
+                <group>
+                    <group string="E-Invoice" invisible="not transaction_id">
+                        <field name="is_submit_einvoice" invisible="1"/>
+                        <field name="service_id" readonly="1"/>
+                        <field name="transaction_id" readonly="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="einv_account_journal_form" model="ir.ui.view">
+        <field name="name">einv_account_journal_form</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="l10n_in_gstin_partner_id" invisible="type not in ('sale', 'purchase')" context="{'show_vat': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

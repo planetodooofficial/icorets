@@ -14,7 +14,7 @@
     'author': "Geo Technosoft",
     'website': "https://geotechnosoft.com",
     'category': 'CRM',
-    'version': '16.0.0.1',
+    'version': '19.0.1.0.0',
     'depends': ['base', 'account', 'sale_management', 'purchase'],
     'data': [
         'security/ir.model.access.csv',

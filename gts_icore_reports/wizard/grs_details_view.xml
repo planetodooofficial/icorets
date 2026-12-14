@@ -27,11 +27,4 @@
         <field name="view_mode">form</field>
         <field name="target">new</field>
     </record>
-
-    <!-- Menu Item for GRN Details -->
-    <menuitem id="menu_grn_details"
-              name="GRN Details Import"
-              parent="stock.menu_warehouse_report"
-              action="action_grn_details"
-              sequence="190"/>
 </odoo>

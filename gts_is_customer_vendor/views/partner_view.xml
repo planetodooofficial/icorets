@@ -7,13 +7,13 @@
             <field name="model">res.partner</field>
             <field name="inherit_id" ref="base.view_partner_form"/>
             <field name="arch" type="xml">
-                <field name="vat" position="after">
+                <xpath expr="//div[hasclass('o_address_format')]" position="after">
                     <field name="is_customer"/>
                     <field name="is_supplier"/>
                     <field name="is_expense"/>
                     <field name="is_salary"/>
                     <field name="is_advanced"/>
-                </field>
+                </xpath>
             </field>
         </record>
 

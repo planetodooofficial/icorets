@@ -11,11 +11,12 @@ class Contract(models.Model):
     total_earned_ctc = fields.Float(string='Total Earned CTC', compute='_compute_total_earned_ctc')
     extra_present_days = fields.Integer("Extra Present Days")
     advance_payment = fields.Float("Advance Payment")
+    total_paid_leave = fields.Integer("Total Paid Leave", default=0)
 
     @api.depends('total_wage_in_days', 'total_leave')
     def _compute_present_days(self):
         for record in self:
-            record.present_days = record.total_wage_in_days - record.total_leave + record.extra_present_days + record.x_studio_total_paid_leave
+            record.present_days = record.total_wage_in_days - record.total_leave + record.extra_present_days + record.total_paid_leave
 
     # def action_calculate_present_days(self):
     #     self._compute_present_days()

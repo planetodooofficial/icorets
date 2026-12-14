@@ -89,7 +89,7 @@
                                     <t t-esc="o.company_id.country_id.name"/>
                                     <br/>
                                     <strong>GST Number</strong> <t t-esc="o.company_id.vat"/><br/>
-                                    <strong>PAN Number</strong> <t t-esc="o.company_id.x_studio_pan"/>
+                                    <strong>PAN Number</strong> <t t-esc="o.company_id.pan_number"/>
                                 </p>
                             </td>
                             <td style="border:1px solid black;" rowspan="4">
@@ -169,7 +169,7 @@
                                                 <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.state_id.name')[0]"/>,
                                                 <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.country_id.name')[0]"/>
                                                 <strong>GST Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.vat')[0]"/><br/>
-                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.x_studio_pan')[0]"/>
+                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.pan_number')[0]"/>
                                                 <br/>
                                             </p>
                                         </t>
@@ -186,7 +186,7 @@
                                                 <t t-esc="o.partner_id.country_id.name"/>
                                                 <br/>
                                                 <strong>GST Number</strong> <t t-esc="o.partner_id.vat"/><br/>
-                                                <strong>PAN Number</strong> <t t-esc="o.partner_id.x_studio_pan"/>
+                                                <strong>PAN Number</strong> <t t-esc="o.partner_id.pan_number"/>
                                             </p>
                                         </t>
                                     </t>
@@ -346,6 +346,7 @@
                                 <table class="table table-sm" style="page-break-inside: avoid;">
                                     <!-- Tax totals -->
                                     <t t-set="tax_totals" t-value="o.tax_totals"/>
+                                    <t t-set="currency" t-value="o.currency_id"/>
                                     <t t-call="account.document_tax_totals"/>
                                 </table>
                             </div>
@@ -459,7 +460,7 @@
                                     <t t-esc="o.company_id.country_id.name"/>
                                     <br/>
                                     <strong>GST Number</strong> <t t-esc="o.company_id.vat"/><br/>
-                                    <strong>PAN Number</strong> <t t-esc="o.company_id.x_studio_pan"/>
+                                    <strong>PAN Number</strong> <t t-esc="o.company_id.pan_number"/>
                                 </p>
                             </td>
                             <td style="border:1px solid black;" rowspan="4">
@@ -540,7 +541,7 @@
                                                 <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.state_id.name')[0]"/>,
                                                 <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.country_id.name')[0]"/>
                                                 <strong>GST Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.vat')[0]"/><br/>
-                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.x_studio_pan')[0]"/>
+                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.pan_number')[0]"/>
                                                 <br/>
                                             </p>
                                         </t>
@@ -557,7 +558,7 @@
                                                 <t t-esc="o.partner_id.country_id.name"/>
                                                 <br/>
                                                 <strong>GST Number</strong> <t t-esc="o.partner_id.vat"/><br/>
-                                                <strong>PAN Number</strong> <t t-esc="o.partner_id.x_studio_pan"/>
+                                                <strong>PAN Number</strong> <t t-esc="o.partner_id.pan_number"/>
                                             </p>
                                         </t>
                                     </t>
@@ -701,6 +702,7 @@
 
                                         <!--Tax totals-->
                                         <t t-set="tax_totals" t-value="o.tax_totals"/>
+                                        <t t-set="currency" t-value="o.currency_id"/>
                                         <t t-call="account.document_tax_totals"/>
 
                                     </table>
@@ -816,7 +818,7 @@
                                     <t t-esc="o.company_id.country_id.name"/>
                                     <br/>
                                     <strong>GST Number</strong> <t t-esc="o.company_id.vat"/><br/>
-                                    <strong>PAN Number</strong> <t t-esc="o.company_id.x_studio_pan"/>
+                                    <strong>PAN Number</strong> <t t-esc="o.company_id.pan_number"/>
                                 </p>
                             </td>
                             <td style="border:1px solid black;" rowspan="4">
@@ -897,7 +899,7 @@
                                                 <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.state_id.name')[0]"/>,
                                                 <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.country_id.name')[0]"/>
                                                 <strong>GST Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.vat')[0]"/><br/>
-                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.x_studio_pan')[0]"/>
+                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.pan_number')[0]"/>
                                                 <br/>
                                             </p>
                                         </t>
@@ -914,7 +916,7 @@
                                                 <t t-esc="o.partner_id.country_id.name"/>
                                                 <br/>
                                                 <strong>GST Number</strong> <t t-esc="o.partner_id.vat"/><br/>
-                                                <strong>PAN Number</strong> <t t-esc="o.partner_id.x_studio_pan"/>
+                                                <strong>PAN Number</strong> <t t-esc="o.partner_id.pan_number"/>
                                             </p>
                                         </t>
                                     </t>
@@ -1058,6 +1060,7 @@
 
                                         <!--Tax totals-->
                                         <t t-set="tax_totals" t-value="o.tax_totals"/>
+                                        <t t-set="currency" t-value="o.currency_id"/>
                                         <t t-call="account.document_tax_totals"/>
 
                                     </table>

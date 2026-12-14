@@ -10,10 +10,10 @@
                 <field name="po_ex_date"/>
             </field>
             <field name="payment_term_id" position="attributes">
-                <attribute name="attrs">{'required': [('state', '=', 'draft')]}</attribute>
+                <attribute name="required">state == 'draft'</attribute>
             </field>
             <field name="user_id" position="attributes">
-                <attribute name="attrs">{'required': [('state', '=', 'draft')]}</attribute>
+                <attribute name="required">state == 'draft'</attribute>
             </field>
         </field>
     </record>

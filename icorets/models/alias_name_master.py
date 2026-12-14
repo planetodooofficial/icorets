@@ -4,6 +4,7 @@ from odoo.tools.misc import format_date, get_lang
 
 class AliasName(models.Model):
     _name = "alias.name"
+    _description = "Alias Name"
     _rec_name = "name"
 
     name = fields.Char("Name", copy=False)
@@ -15,44 +16,38 @@ class PartnerLedgerCustomHandlerInherit(models.AbstractModel):
 
     def _get_report_line_partners(self, options, partner, partner_values, level_shift=0):
         company_currency = self.env.company.currency_id
-        unfold_all = (self._context.get('print_mode') and not options.get('unfolded_lines')) or options.get(
-            'unfold_all')
 
-        unfoldable = False
+        partner_data = next(iter(partner_values.values())) if partner_values else {}
+        unfoldable = not company_currency.is_zero(partner_data.get('debit', 0) or partner_data.get('credit', 0))
         column_values = []
-        report = self.env['account.report']
+        report = self.env['account.report'].browse(options['report_id'])
         for column in options['columns']:
             col_expr_label = column['expression_label']
-            value = partner_values[column['column_group_key']].get(col_expr_label)
-
-            if col_expr_label in {'debit', 'credit', 'balance'}:
-                formatted_value = report.format_value(value, figure_type=column['figure_type'],
-                                                      blank_if_zero=column['blank_if_zero'])
-            else:
-                formatted_value = report.format_value(value,
-                                                      figure_type=column['figure_type']) if value is not None else value
-
-            unfoldable = unfoldable or (col_expr_label in ('debit', 'credit') and not company_currency.is_zero(value))
-
-            column_values.append({
-                'name': formatted_value,
-                'no_format': value,
-                'class': 'number'
-            })
+            value = None if options.get('hide_partner_totals') else partner_values[column['column_group_key']].get(col_expr_label)
+            unfoldable = unfoldable or (col_expr_label in ('debit', 'credit', 'amount') and value and not company_currency.is_zero(value))
+            currency_id = partner_values[column['column_group_key']].get('currency_id')
+            currency = self.env['res.currency'].browse(currency_id) if column['expression_label'] == 'amount_currency' and currency_id else False
+            column_values.append(report._build_column_dict(value, column, options=options, currency=currency))
 
         line_id = report._get_generic_line_id('res.partner', partner.id) if partner else report._get_generic_line_id(
             'res.partner', None, markup='no_partner')
 
+        if partner:
+            partner_display_name = partner.name or ''
+            if getattr(partner, 'cust_alias_name', False):
+                partner_display_name = f"{partner_display_name} - {partner.cust_alias_name}"
+            name = partner_display_name[:128]
+        else:
+            name = self._get_no_partner_line_label()
+
         return {
             'id': line_id,
-            'name': partner is not None and (partner.name + ' - ' + str(
-                partner.cust_alias_name) if partner.cust_alias_name else partner.name or '')[
-                                            :128] or self._get_no_partner_line_label(),
+            'name': name,
             'columns': column_values,
-            'level': 2 + level_shift,
+            'level': 1 + level_shift,
             'trust': partner.trust if partner else None,
             'unfoldable': unfoldable,
-            'unfolded': line_id in options['unfolded_lines'] or unfold_all,
+            'unfolded': line_id in options['unfolded_lines'] or options.get('unfold_all', False),
             'expand_function': '_report_expand_unfoldable_line_partner_ledger',
         }
 #For adding new column in partner ledger

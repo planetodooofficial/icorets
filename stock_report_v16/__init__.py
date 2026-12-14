@@ -1,1 +1,1 @@
-from . import wizards
+# -*- coding: utf-8 -*-

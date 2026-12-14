@@ -178,7 +178,7 @@
                     <p style="font-size:100px;color:red;">CANCELLED</p>
                 </div>
             </t>
-            <t t-raw="0"/>
+            <t t-out="0"/>
         </div>
 
         <div t-attf-class="footer o_boxed_footer o_company_#{company.id}_layout">
@@ -206,7 +206,7 @@
             </t>
         </t>
         <t t-call="gts_icore_reports.external_layout_ewaybill">
-            <t t-raw="0"/>
+            <t t-out="0"/>
         </t>
     </template>
 

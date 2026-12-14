@@ -1,19 +1,17 @@
 # -*- coding: utf-8 -*-
-# Part of Odoo. See LICENSE file for full copyright and licensing details.
+# Odoo 19 compatibility shell.
+# Stock register wizard only (no stored business data).
+# Kept under the same technical name so the upgraded database keeps the module
+# installed (no "inconsistent states" error) and its records/columns are preserved.
+# Original v16 code: icorets_v16/stock_report_v16
 {
-    'name': 'PO Stock Reports v15',
-    'version': '16.0.0.1',
-    'summary': 'Stock Reports',
-    'sequence': 10,
-    'description': """ """,
-    'category': '',
-    'website': 'https://www.planet-odoo.com',
-    'depends': ["stock"],
-    'data': [
-        'security/ir.model.access.csv',
-        'wizards/stock.xml',
-    ],
+    'name': 'stock_report_v16 (v19 compatibility)',
+    'version': '19.0.1.0.0',
+    'author': 'Planet Odoo',
+    'category': 'Hidden',
+    'depends': ['stock'],
+    'data': [],
     'installable': True,
-    'application': True,
     'auto_install': False,
+    'license': 'LGPL-3',
 }

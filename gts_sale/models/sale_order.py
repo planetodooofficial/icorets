@@ -7,6 +7,7 @@ class SaleOrder(models.Model):
 
     po_date = fields.Date(string="PO Date")
     po_ex_date = fields.Date(string="PO Expiration Date")
+    is_fo = fields.Boolean(string="Is Fo?")
 
     # @api.constrains('client_order_ref')
     # def _constraint_po_number(self):

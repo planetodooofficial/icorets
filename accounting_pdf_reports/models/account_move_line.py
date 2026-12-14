@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
-
 import ast
-from odoo import api, models, fields
+from odoo import api, models
 
 
 class AccountMoveLine(models.Model):
@@ -9,9 +7,9 @@ class AccountMoveLine(models.Model):
 
     @api.model
     def _query_get(self, domain=None):
-        self.check_access_rights('read')
+        self.check_access('read')
 
-        context = dict(self._context or {})
+        context = dict(self.env.context or {})
         domain = domain or []
         if not isinstance(domain, (list, tuple)):
             domain = ast.literal_eval(domain)
@@ -42,7 +40,7 @@ class AccountMoveLine(models.Model):
             domain += [('company_id', 'in', self.env.companies.ids)]
         else:
             domain += [('company_id', '=', self.env.company.id)]
-
+ 
         if context.get('reconcile_date'):
             domain += ['|', ('reconciled', '=', False), '|', ('matched_debit_ids.max_date', '>', context['reconcile_date']), ('matched_credit_ids.max_date', '>', context['reconcile_date'])]
 
@@ -51,9 +49,6 @@ class AccountMoveLine(models.Model):
 
         if context.get('account_ids'):
             domain += [('account_id', 'in', context['account_ids'].ids)]
-
-        if context.get('analytic_tag_ids'):
-            domain += [('analytic_tag_ids', 'in', context['analytic_tag_ids'].ids)]
 
         if context.get('analytic_account_ids'):
             domain += [('analytic_distribution', 'in', context['analytic_account_ids'].ids)]
@@ -71,10 +66,8 @@ class AccountMoveLine(models.Model):
             domain.append(('display_type', 'not in', ('line_section', 'line_note')))
             domain.append(('parent_state', '!=', 'cancel'))
 
-            query = self._where_calc(domain)
-
-            # Wrap the query with 'company_id IN (...)' to avoid bypassing company access rights.
-            self._apply_ir_rules(query)
-
-            tables, where_clause, where_clause_params = query.get_sql()
+            query = self._search(domain)
+            tables = query.from_clause.code
+            where_clause = query.where_clause.code
+            where_clause_params = list(query.from_clause.params + query.where_clause.params)
         return tables, where_clause, where_clause_params

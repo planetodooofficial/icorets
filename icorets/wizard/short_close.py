@@ -5,12 +5,13 @@ from odoo import models, api, fields, _
 
 class ShortClose(models.Model):
     _name = 'short.close'
+    _description = 'Short Close'
 
     reason_id = fields.Many2one('reason.reason')
     desc = fields.Char('Description')
 
     def confirm_short_close(self):
-        print("---context", self.env.context)
+
         purchase_model = self.env.context.get('active_model')
         if purchase_model == 'purchase.order':
             if self.env.context.get('purchase_order_ids'):

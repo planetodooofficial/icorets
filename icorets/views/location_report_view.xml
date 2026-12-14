@@ -16,19 +16,12 @@
                 </sheet>
                 <footer>
                     <button string="Excel Report" class="oe_highlight" type="object" name="location_report_xlsx"/>
-                    <!--                    <button string="Excel Report" class="oe_highlight" type="object" name="location_report_xlsx_qtn"/>-->
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>
     </record>
 
-    <!--    <record id="location_report_form_action" model="ir.actions.act_window">-->
-    <!--        <field name="name">Location Report</field>-->
-    <!--        <field name="res_model">locations.report</field>-->
-    <!--        <field name="view_mode">form</field>-->
-    <!--        <field name="target">new</field>-->
-    <!--        <field name="view_id" ref="location_report_form_view"/>-->
-    <!--    </record>-->
     <record id="location_report_action_xls_wizard" model="ir.actions.act_window">
         <field name="name">Location Report</field>
         <field name="res_model">locations.report</field>
@@ -37,7 +30,6 @@
         <field name="view_id" ref="location_report_form_view"/>
     </record>
 
-    <!--    Action-->
     <record id="location_report_action_xls" model="ir.actions.report">
         <field name="name">Location Summary</field>
         <field name="model">product.product</field>
@@ -46,18 +38,7 @@
         <field name="report_file">Location Report</field>
     </record>
 
-    <!--    <record id="location_report_action_xls_qtn" model="ir.actions.report">-->
-    <!--        <field name="name">Location Summary With Quotation</field>-->
-    <!--        <field name="model">product.product</field>-->
-    <!--        <field name="report_type">xlsx</field>-->
-    <!--        <field name="report_name">icorets.location_report_xlsx_qtn</field>-->
-    <!--        <field name="report_file">Location Report Qtn</field>-->
-    <!--    </record>-->
-
-    <!--    <menuitem id="location_report_menu" name="Stock Report" parent="stock.menu_warehouse_report"-->
-    <!--              action="icorets.location_report_action_xls" sequence="20"/>-->
     <menuitem id="location_report_menu" name="Stock Report" parent="stock.menu_warehouse_report"
               action="icorets.location_report_action_xls_wizard" sequence="20"/>
-    <!--    <menuitem id="location_report_menu_wq" name="Stock Report (With Qtn)" parent="stock.menu_warehouse_report" action="icorets.location_report_action_xls_qtn" sequence="22"/>-->
 
 </odoo>

@@ -1,10 +1,10 @@
 <odoo>
     <record id="view_hr_attendance_tree_inherit" model="ir.ui.view">
-        <field name="name">hr.attendance.tree.inherit</field>
+        <field name="name">hr.attendance.list.inherit</field>
         <field name="model">hr.attendance</field>
         <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
         <field name="arch" type="xml">
-            <xpath expr="//tree//field[@name='worked_hours']" position="after">
+            <xpath expr="//field[@name='worked_hours']" position="after">
                 <field name="is_late"/>
             </xpath>
         </field>
@@ -16,11 +16,10 @@
         <field name="priority">20</field>
         <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//page[@name='worked_days_input']/field[@name='worked_days_line_ids']/tree/field[@name='amount']" position="after">
+            <xpath expr="//field[@name='worked_days_line_ids']//field[@name='amount']" position="after">
                 <field name="late_salary_amount"/>
             </xpath>
         </field>
     </record>
-
-
 </odoo>
+

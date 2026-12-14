@@ -16,11 +16,13 @@ _logger = logging.getLogger(__name__)
 
 class zkMachineLocation(models.Model):
     _name= 'zk.machine.location'
+    _description = 'ZK Machine Location'
     name = fields.Char("Location",required=True)
 
 
 class zkMachine(models.Model):
     _name= 'zk.machine'
+    _description = 'ZK Machine'
     
     name =  fields.Char("Machine IP")
     state =  fields.Selection([('draft','Draft'),('done','Done')], 'State', default='draft')
@@ -209,28 +211,21 @@ class HrAttendance(models.Model):
     check_in = fields.Datetime(string="Check In", default='', required=False)
     
     
-    def name_get(self):
-        result = []
-        for attendance in self:
-            if not attendance.check_out:
-                result.append((attendance.id, _("%(empl_name)s from %(check_in)s") % {
+    def _compute_display_name(self):
+        # check_in is optional with the biometric import; avoid crashing on empty check_in
+        with_check_in = self.filtered('check_in')
+        if with_check_in:
+            super(HrAttendance, with_check_in)._compute_display_name()
+        for attendance in self - with_check_in:
+            if attendance.check_out:
+                attendance.display_name = _("%(empl_name)s from %(check_in)s to %(check_out)s") % {
                     'empl_name': attendance.employee_id.name,
-                    'check_in': fields.Datetime.to_string(fields.Datetime.context_timestamp(attendance, fields.Datetime.from_string(attendance.check_in))),
-                }))
+                    'check_in': 'Undefined',
+                    'check_out': fields.Datetime.to_string(fields.Datetime.context_timestamp(attendance, attendance.check_out)),
+                }
             else:
-                if attendance.check_in:
-                    result.append((attendance.id, _("%(empl_name)s from %(check_in)s to %(check_out)s") % {
-                        'empl_name': attendance.employee_id.name,
-                        'check_in': fields.Datetime.to_string(fields.Datetime.context_timestamp(attendance, fields.Datetime.from_string(attendance.check_in))),
-                        'check_out': fields.Datetime.to_string(fields.Datetime.context_timestamp(attendance, fields.Datetime.from_string(attendance.check_out))),
-                    }))
-                else:
-                    result.append((attendance.id, _("%(empl_name)s from %(check_in)s to %(check_out)s") % {
-                        'empl_name': attendance.employee_id.name,
-                        'check_in': 'Undefined',
-                        'check_out': fields.Datetime.to_string(fields.Datetime.context_timestamp(attendance, fields.Datetime.from_string(attendance.check_out))),
-                    }))
-        return result
+                attendance.display_name = attendance.employee_id.name or ''
+
     
     
     @api.depends('check_in', 'check_out')
@@ -326,6 +321,7 @@ class hrEmployee(models.Model):
 
 class hrZkEmployeeLocationLine(models.Model):
     _name = 'zk.employee.location.line'
+    _description = 'ZK Employee Location Line'
 
     employee_id = fields.Many2one('hr.employee',string="Employee")
     zk_num = fields.Integer(string="ZKSoftware Number", help="ZK Attendance User Code",required=True)
@@ -333,5 +329,9 @@ class hrZkEmployeeLocationLine(models.Model):
     location_id =  fields.Many2one('zk.machine.location',related='machine_id.location_id', string="Location")
     uid =  fields.Integer('Uid')
     
-    _sql_constraints = [('unique_location_emp', 'unique(employee_id,location_id)', 'There is a record of this employee for this location.')]
+    # v16 SQL constraint never applied (location_id is a non-stored related field)
+    # _unique_location_emp = models.Constraint(
+    #     'unique(employee_id,location_id)',
+    #     'There is a record of this employee for this location.',
+    # )
     

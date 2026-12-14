@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="po_einvoice_service_form" model="ir.ui.view">
+            <field name="name">po.einvoice.service.form</field>
+            <field name="model">po.einvoice.service</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="E-Invoice Service">
+                    <header>
+                        <button name="setup" type="object" string="Setup"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="gstin"/>
+                                <field name="gstn_username"/>
+                                <field name="company_id"/>
+                            </group>
+                            <group>
+                                <field name="token"/>
+                                <field name="token_validity"/>
+                                <field name="gstn_password" password="True"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="po_einvoice_service_tree" model="ir.ui.view">
+            <field name="name">po.einvoice.service.tree</field>
+            <field name="model">po.einvoice.service</field>
+            <field name="arch" type="xml">
+                <list string="E-Invoice Service">
+                    <field name="partner_id"/>
+                    <field name="gstin"/>
+                    <field name="gstn_username"/>
+                </list>
+            </field>
+        </record>
+        <record id="action_po_einvoice_service" model="ir.actions.act_window">
+            <field name="name">E-Invoice Service</field>
+            <field name="res_model">po.einvoice.service</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="po_einvoice_service_tree"/>
+        </record>
+        <menuitem id="menu_po_einvoice_service" name="E-Invoice Services" parent="account.account_account_menu" action="action_po_einvoice_service"
+                  sequence="2"/>
+
+    </data>
+</odoo>

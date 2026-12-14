@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="gst_uom_tree" model="ir.ui.view">
+            <field name="name">unit.quantity.code.tree</field>
+            <field name="model">unit.quantity.code</field>
+            <field name="arch" type="xml">
+                <list string="Unit Quantity Code" editable="bottom">
+                    <field name="name" required="1" groups="gst_invoice_v16.group_gst_admin,gst_invoice_v16.group_gst_user"/>
+                    <field name="code" required="1" groups="gst_invoice_v16.group_gst_admin,gst_invoice_v16.group_gst_user"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>

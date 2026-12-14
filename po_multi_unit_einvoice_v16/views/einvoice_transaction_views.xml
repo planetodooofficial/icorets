@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="po_einvoice_transact_form" model="ir.ui.view">
+            <field name="name">po.einvoice.transact.form</field>
+            <field name="model">po.einvoice.transact</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="E-Invoice Transaction">
+                    <header>
+                        <button name="preview_qrcode" class="btn-primary" type="object" string="View Signed QR"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="ack_no"/>
+                            </group>
+                            <group>
+                                <field name="ack_date"/>
+                                <field name="response"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="po_einvoice_transact_tree" model="ir.ui.view">
+            <field name="name">po.einvoice.transact.tree</field>
+            <field name="model">po.einvoice.transact</field>
+            <field name="arch" type="xml">
+                <list string="E-Invoice Service">
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+        <record id="action_po_einvoice_transact" model="ir.actions.act_window">
+            <field name="name">E-Invoice Transaction</field>
+            <field name="res_model">po.einvoice.transact</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="po_einvoice_transact_tree"/>
+        </record>
+        <!--        <menuitem id="menu_po_einvoice_service" name="E-Invoice Services" parent="account.menu_finance_entries_actions" action="action_po_einvoice_service"-->
+        <!--                  sequence="2"/>-->
+
+    </data>
+</odoo>

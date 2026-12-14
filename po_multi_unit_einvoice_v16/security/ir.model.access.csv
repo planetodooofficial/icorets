@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+config_einv_logins,config_einv_logins,model_config_einv_logins,base.group_user,1,1,1,1
+po_einvoice_service,po_einvoice_service,model_po_einvoice_service,base.group_user,1,1,1,1
+po_einvoice_transact,po_einvoice_transact,model_po_einvoice_transact,base.group_user,1,0,0,1
+po_ir_attachment,po_ir_attachment,base.model_ir_attachment,account.group_account_invoice,1,1,1,1
+
+
+

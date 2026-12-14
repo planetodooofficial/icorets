@@ -91,5 +91,6 @@
             <field name="name">Off-Balance Sheet</field>
             <field name="type">off_balance</field>
         </record>
+
     </data>
 </odoo>

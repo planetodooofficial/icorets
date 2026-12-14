@@ -71,9 +71,9 @@ class FOManual(models.TransientModel):
                     'product_template_id': fo_b_line.product_template_id.id,
                     'name': fo_b_line.name,
                     'product_uom_qty': fo_b_qty,
-                    'product_uom': fo_b_line.product_uom.id,
+                    'product_uom_id': fo_b_line.product_uom_id.id,
                     'price_unit': fo_b_line.price_unit,
-                    'tax_id': [(4, tax_id.id) for tax_id in fo_b_line.tax_id] if fo_b_line.tax_id else False,
+                    'tax_ids': [(4, tax.id) for tax in fo_b_line.tax_ids] if fo_b_line.tax_ids else False,
                     'discount': fo_b_line.discount,
                     'hsn_id': fo_b_line.hsn_id.id,
                 })
@@ -106,9 +106,9 @@ class FOManual(models.TransientModel):
                     'product_template_id': top_priority_so_line.product_template_id.id,
                     'name': top_priority_so_line.name,
                     'product_uom_qty': qty,
-                    'product_uom': top_priority_so_line.product_uom.id,
+                    'product_uom_id': top_priority_so_line.product_uom_id.id,
                     'price_unit': top_priority_so_line.price_unit,
-                    'tax_id': [(4, tax_id.id) for tax_id in top_priority_so_line.tax_id] if top_priority_so_line.tax_id else False,
+                    'tax_ids': [(4, tax.id) for tax in top_priority_so_line.tax_ids] if top_priority_so_line.tax_ids else False,
                     'discount': top_priority_so_line.discount,
                     'hsn_id': top_priority_so_line.hsn_id.id,
                 })
@@ -143,9 +143,9 @@ class FOManual(models.TransientModel):
                     'product_template_id': medium_priority_so_line.product_template_id.id,
                     'name': medium_priority_so_line.name,
                     'product_uom_qty': qty,
-                    'product_uom': medium_priority_so_line.product_uom.id,
+                    'product_uom_id': medium_priority_so_line.product_uom_id.id,
                     'price_unit': medium_priority_so_line.price_unit,
-                    'tax_id': [(4, tax_id.id) for tax_id in medium_priority_so_line.tax_id] if medium_priority_so_line.tax_id else False,
+                    'tax_ids': [(4, tax.id) for tax in medium_priority_so_line.tax_ids] if medium_priority_so_line.tax_ids else False,
                     'discount': medium_priority_so_line.discount,
                     'hsn_id': medium_priority_so_line.hsn_id.id,
                 })
@@ -180,9 +180,9 @@ class FOManual(models.TransientModel):
                     'product_template_id': low_priority_so_line.product_template_id.id,
                     'name': low_priority_so_line.name,
                     'product_uom_qty': qty,
-                    'product_uom': low_priority_so_line.product_uom.id,
+                    'product_uom_id': low_priority_so_line.product_uom_id.id,
                     'price_unit': low_priority_so_line.price_unit,
-                    'tax_id': [(4, tax_id.id) for tax_id in low_priority_so_line.tax_id] if low_priority_so_line.tax_id else False,
+                    'tax_ids': [(4, tax.id) for tax in low_priority_so_line.tax_ids] if low_priority_so_line.tax_ids else False,
                     'discount': low_priority_so_line.discount,
                     'hsn_id': low_priority_so_line.hsn_id.id,
                 })
@@ -219,9 +219,9 @@ class FOLineManual(models.TransientModel):
     product_id = fields.Many2one("product.product", "Product")
     so_line_id = fields.Many2one("sale.order.line", "SO Line")
     demand_qty = fields.Float("Demand")
-    top_priority_stock = fields.Float("Allocate", help="Receive Qty From Bhiwandi Warehouse")
-    medium_priority_stock = fields.Float("Allocate", help="Receive Qty From Delhi Warehouse")
-    low_priority_stock = fields.Float("Allocate", help="Receive Qty From Low Mumbai Warehouse")
+    top_priority_stock = fields.Float("Allocate (Bhiwandi)", help="Receive Qty From Bhiwandi Warehouse")
+    medium_priority_stock = fields.Float("Allocate (Delhi)", help="Receive Qty From Delhi Warehouse")
+    low_priority_stock = fields.Float("Allocate (Mumbai)", help="Receive Qty From Low Mumbai Warehouse")
     top_priority_warehouse = fields.Many2one("stock.location", "TPW", help="Top Priority Warehouse")
     medium_priority_warehouse = fields.Many2one("stock.location", "MPW", help="Medium Priority Warehouse")
     low_priority_warehouse = fields.Many2one("stock.location", "LPW", help="Low Priority Warehouse")

@@ -10,7 +10,6 @@
             <field name="code">model.generate_auth_token()</field>
             <field name='interval_number'>5</field>
             <field name='interval_type'>hours</field>
-            <field name="numbercall">-1</field>
         </record>
 
         <!-- Get Orders      -->
@@ -21,7 +20,6 @@
             <field name="code">model.get_unicomm_orders()</field>
             <field name='interval_number'>30</field>
             <field name='interval_type'>minutes</field>
-            <field name="numbercall">-1</field>
         </record>
 
         <!-- Create Sales      -->
@@ -32,7 +30,6 @@
             <field name="code">model.create_unicomm_sales()</field>
             <field name='interval_number'>1</field>
             <field name='interval_type'>hours</field>
-            <field name="numbercall">-1</field>
         </record>
 
         <!-- Create Returns      -->
@@ -43,7 +40,6 @@
             <field name="code">model.create_unicomm_returns()</field>
             <field name='interval_number'>2</field>
             <field name='interval_type'>hours</field>
-            <field name="numbercall">-1</field>
         </record>
 
         <!-- Sync Inventory Cron   -->
@@ -54,7 +50,6 @@
             <field name="code">model.sync_odoo_inventory()</field>
             <field name='interval_number'>30</field>
             <field name='interval_type'>minutes</field>
-            <field name="numbercall">-1</field>
         </record>
 
     </data>

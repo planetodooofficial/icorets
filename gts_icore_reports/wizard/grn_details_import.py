@@ -8,6 +8,7 @@ import pandas as pd
 
 class GrnDetails(models.TransientModel):
     _name = "grn.details"
+    _description = "GRN Details Import"
 
     file = fields.Binary("File")
     file_name = fields.Char("File Name")
@@ -189,8 +190,8 @@ class GrnDetails(models.TransientModel):
             specific_value = df.iloc[0, 1]
             action = {
                 'type': 'ir.actions.act_window',
-                'views': [(tree_view_id, 'tree')],
-                'view_mode': 'tree,form,pivot',
+                'views': [(tree_view_id, 'list')],
+                'view_mode': 'list,form,pivot',
                 'name': _('GRN Details Report'),
                 'res_model': 'grn.details.data',
                 'domain': [('id', 'in', records_list)],

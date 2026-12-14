@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from odoo import api, fields, models, _
 from odoo.tools.misc import get_lang
 
@@ -24,7 +22,6 @@ class AccountCommonReport(models.TransientModel):
 
     @api.onchange('company_id')
     def _onchange_company_id(self):
-        context = self.env.context
         if self.company_id:
             self.journal_ids = self.env['account.journal'].search(
                 [('company_id', '=', self.company_id.id)])
@@ -52,25 +49,4 @@ class AccountCommonReport(models.TransientModel):
         data['form'] = self.read(['date_from', 'date_to', 'journal_ids', 'target_move', 'company_id'])[0]
         used_context = self._build_contexts(data)
         data['form']['used_context'] = dict(used_context, lang=get_lang(self.env).code)
-        data['from_date'] = self.date_from
-        data['date_to'] = self.date_to
         return self.with_context(discard_logo_check=True)._print_report(data)
-
-    def check_report_xlsx(self):
-        self.ensure_one()
-        data = {}
-        data['ids'] = self.env.context.get('active_ids', [])
-        data['model'] = self.env.context.get('active_model', 'ir.ui.menu')
-        data['form'] = self.read(['date_from', 'date_to', 'journal_ids', 'target_move', 'company_id'])[0]
-        used_context = self._build_contexts(data)
-        data['form']['used_context'] = dict(used_context, lang=self.env.lang)
-        data['from_date'] = self.date_from
-        data['date_to'] = self.date_to
-
-        return_data = self.with_context(discard_logo_check=True)._print_report_xslx(data)
-
-        return {
-            'type': 'ir.actions.act_url',
-            'url': '/web/content/%s?download=true' % return_data.id,
-            'target': 'self',
-        }
