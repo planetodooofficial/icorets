@@ -1,0 +1,31 @@
+.product {
+    overflow: hidden;
+
+    .gts-pos-stock-ribbon {
+        position: absolute;
+        top: 6px;
+        left: -22px;
+        width: 78px;
+        padding: 1px 0;
+        background-color: #198754;
+        color: #ffffff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: center;
+        transform: rotate(-45deg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+        z-index: 2;
+
+        &.gts-pos-stock-low {
+            background-color: #f0ad4e;
+            color: #212529;
+        }
+
+        &.gts-pos-stock-out {
+            background-color: #dc3545;
+            color: #ffffff;
+        }
+    }
+}

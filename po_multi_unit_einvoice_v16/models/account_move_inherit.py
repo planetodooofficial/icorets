@@ -117,3 +117,9 @@ class AccountMoveInherited(models.Model):
             'target': 'new',
             'context': {'active_model': 'account.move', 'active_ids': self.ids},
         }
+
+    def _get_l10n_in_edi_response_json(self):
+        try:
+            return super()._get_l10n_in_edi_response_json()
+        except (ValueError, TypeError, AttributeError):
+            return {}

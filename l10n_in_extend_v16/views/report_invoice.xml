@@ -4,11 +4,11 @@
         
         <xpath expr="//table[@name='invoice_line_table']" position="before">
           <t t-if="o.company_id.country_id.code == 'IN'">
-            <t t-set="taxes" t-value="o.tax_amount_by_lines"/>
+            <t t-set="l10n_in_line_taxes" t-value="o.tax_amount_by_lines or {}"/>
             
             <t t-set="cols" t-value="list()"/>
-            <t t-foreach="taxes" t-as="tax">
-                <t t-set="cols" t-value="cols + list(taxes[tax].keys())"/>
+            <t t-foreach="l10n_in_line_taxes" t-as="l10n_in_tax">
+                <t t-set="cols" t-value="cols + list(l10n_in_line_taxes[l10n_in_tax].keys())"/>
             </t>
             <t t-set="taxcols" t-value="list(set(cols))"/>
           </t>
@@ -26,19 +26,19 @@
         <xpath expr="//t[@name='account_invoice_line_accountable']/td[hasclass('text-end', 'o_price_total')]" position="before">
           <t t-if="o.company_id.country_id.code == 'IN'">
             <td t-if="'SGST' in taxcols" class="text-right">
-              <span class="text-nowrap" t-esc="taxes.get(line.id, {}).get('SGST', 0.0)" 
+              <span class="text-nowrap" t-esc="l10n_in_line_taxes.get(line.id, {}).get('SGST', 0.0)" 
                 t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
             </td>
             <td t-if="'CGST' in taxcols" class="text-right">
-              <span class="text-nowrap" t-esc="taxes.get(line.id, {}).get('CGST', 0.0)" 
+              <span class="text-nowrap" t-esc="l10n_in_line_taxes.get(line.id, {}).get('CGST', 0.0)" 
                 t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
             </td>
             <td t-if="'IGST' in taxcols" class="text-right">
-              <span class="text-nowrap" t-esc="taxes.get(line.id, {}).get('IGST', 0.0)" 
+              <span class="text-nowrap" t-esc="l10n_in_line_taxes.get(line.id, {}).get('IGST', 0.0)" 
                 t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
             </td>
             <td t-if="'CESS' in taxcols" class="text-right">
-              <span class="text-nowrap" t-esc="taxes.get(line.id, {}).get('CESS', 0.0)" 
+              <span class="text-nowrap" t-esc="l10n_in_line_taxes.get(line.id, {}).get('CESS', 0.0)" 
                 t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
             </td>
           </t>
