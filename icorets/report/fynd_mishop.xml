@@ -137,20 +137,20 @@
 
                             <td style="border:1px solid black;width: 30%;padding-left: 3px" rowspan="4">
                                 <t t-if="o.invoice_line_ids">
-                                    <t t-foreach="doc.invoice_line_ids[0]" t-as="acc">
+                                    <t t-foreach="doc.invoice_line_ids[:1]" t-as="acc">
                                         <t t-if="acc.sale_line_ids.order_id.warehouse_id">
                                             <p>
 
-                                                <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.name')[0]"/><br/>
-                                                <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.street')[0]"/>,
-                                                <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.street2')[0]"/>
+                                                <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.name"/><br/>
+                                                <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.street"/>,
+                                                <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.street2"/>
                                                 <br/>
-                                                <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.city')[0]"/>,
-                                                <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.zip')[0]"/>,
-                                                <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.state_id.name')[0]"/>,
-                                                <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.country_id.name')[0]"/><br/>
-                                                <strong>GST Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.vat')[0]"/><br/>
-                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id.mapped('partner_invoice_id.pan_number')[0]"/>
+                                                <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.city"/>,
+                                                <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.zip"/>,
+                                                <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.state_id.name"/>,
+                                                <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.country_id.name"/><br/>
+                                                <strong>GST Number</strong> <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.vat"/><br/>
+                                                <strong>PAN Number</strong> <t t-esc="acc.sale_line_ids.order_id[:1].partner_invoice_id.pan_number"/>
                                                 </p>
 
                                         </t>
