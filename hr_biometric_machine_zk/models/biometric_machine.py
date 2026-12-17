@@ -287,7 +287,7 @@ class hrEmployee(models.Model):
     _inherit = 'hr.employee'
     
     zk_location_line_ids = fields.One2many('zk.employee.location.line','employee_id',string='Locations')
-    zknumber =  fields.Char("Number zk")
+    zknumber = fields.Char("Number zk", groups="hr.group_hr_user")
     
     def delete_employee_zk(self):
         machine_id = self.env['zk.machine'].search([('id','=',int(self.env.context.get('machine_id')))])
