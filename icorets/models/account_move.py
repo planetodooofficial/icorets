@@ -178,6 +178,10 @@ class AccountMoveLineInherit(models.Model):
     @api.depends('quantity', 'discount', 'price_unit', 'tax_ids', 'currency_id')
     def _compute_totals(self):
         for line in self:
+            # POS invoices/credit notes carry intentional negative lines (global
+            # discount, rewards); forcing them positive inverts the discount.
+            if line.move_id.pos_order_ids:
+                continue
             line.quantity = abs(line.quantity)
             line.price_unit = abs(line.price_unit)
         super()._compute_totals()
