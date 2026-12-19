@@ -4,6 +4,15 @@ import { PosStore } from "@point_of_sale/app/services/pos_store";
 import { patch } from "@web/core/utils/patch";
 
 patch(PosStore.prototype, {
+    createNewOrder(data = {}) {
+        const order = super.createNewOrder(...arguments);
+        // Invoice is ticked by default on every new order (sales and returns)
+        if (data.to_invoice === undefined && order && !order.finalized) {
+            order.setToInvoice(true);
+        }
+        return order;
+    },
+
     async processServerData() {
         await super.processServerData(...arguments);
         this.sourceStockByTmpl = {};
