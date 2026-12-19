@@ -7,7 +7,7 @@
 {
     'name': 'gts_accounting (v19 compatibility)',
     'version': '19.0.1.0.0',
-    'author': 'Planet Odoo old delete',
+    'author': 'Planet Odoo',
     'category': 'Hidden',
     'depends': ['gts_account'],
     'data': [],

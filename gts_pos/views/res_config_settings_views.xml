@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_gts_pos_api" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.gts.pos.api</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='restaurant_section']" position="after">
+                <block title="POS Sale Details API" id="gts_pos_sale_api_section">
+                    <setting id="gts_pos_enable_sale_api"
+                             string="Enable POS Sale Details API"
+                             help="Expose /api/pos/sales endpoint to fetch POS sale details (invoice no, untaxed amount, items, qty, customer) by date.">
+                        <field name="pos_enable_pos_sale_api"/>
+                        <div class="content-group mt-2" invisible="not pos_enable_pos_sale_api">
+                            <div class="row">
+                                <label for="pos_sale_api_token" class="col-lg-3 o_light_label" string="API Key"/>
+                                <field name="pos_sale_api_token" placeholder="Optional API key (leave blank for open access)"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

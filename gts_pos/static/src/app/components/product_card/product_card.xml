@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="gts_pos.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-content')]" position="after">
+            <div t-if="this.showStockRibbon"
+                class="gts-pos-stock-ribbon"
+                t-att-class="{
+                    'gts-pos-stock-low': this.rawAvailableStockQty &lt;= 5 and this.rawAvailableStockQty &gt; 0,
+                    'gts-pos-stock-out': this.rawAvailableStockQty &lt;= 0,
+                }"
+                t-att-title="'Available Stock: ' + this.availableStockQty">
+                <span t-esc="this.availableStockQty"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
