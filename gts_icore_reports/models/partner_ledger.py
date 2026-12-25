@@ -56,7 +56,8 @@ class PartnerLedger(models.TransientModel):
             return self.env.ref('gts_icore_reports.action_ledger_confirm_report_pdf').report_action(self, data)
         else:
             move_type = self._context.get('move_type')
-            url = self.get_base_url() + f'/download/reports?report_for={self.type}&start_date={self.start_date}&end_date={self.end_date}&company_id={self.env.company.id}&move_type={move_type}&journal_id={self.journal_id.ids or False}'
+            company_ids = ','.join(str(c) for c in self.env.companies.ids)
+            url = self.get_base_url() + f'/download/reports?report_for={self.type}&start_date={self.start_date}&end_date={self.end_date}&company_id={company_ids}&move_type={move_type}&journal_id={self.journal_id.ids or False}'
             return {'type': 'ir.actions.act_url', 'url': url}
 
 

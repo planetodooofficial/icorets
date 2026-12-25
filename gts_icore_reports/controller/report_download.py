@@ -80,9 +80,14 @@ class DownloadReport(Controller):
         return (un_tax_amt or 0.0), (total_amt or 0.0)
 
     @staticmethod
+    def _company_ids(company_id):
+        # company_id may be one id or a comma-separated list (all selected companies)
+        return [int(c) for c in str(company_id or '').split(',') if c.strip().isdigit()]
+
+    @staticmethod
     def get_company_details(company_id):
-        comp = request.env['res.company'].browse(int(company_id))
-        return comp.name or ''
+        comps = request.env['res.company'].browse(DownloadReport._company_ids(company_id))
+        return ', '.join(comps.mapped('name'))
 
     # styles
     @staticmethod
@@ -379,7 +384,7 @@ class DownloadReport(Controller):
             request.params.get('move_type'), \
             request.params.get('journal_id')
         domain = [('state', '=', 'posted'), ('date', '>=', start_date),
-                  ('date', '<=', end_date), ('company_id', '=', int(company_id))]
+                  ('date', '<=', end_date), ('company_id', 'in', self._company_ids(company_id))]
         if move_type == "sales":
             domain.append(('move_type', 'in', ['out_invoice', 'out_refund']))
         else:

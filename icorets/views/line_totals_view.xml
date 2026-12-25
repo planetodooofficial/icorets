@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restores the v16 Studio customisations that Odoo disabled during the
+     Odoo 19 upgrade: column totals on order/invoice/transfer lines and the
+     PO Date / Delivery City fields. -->
+<odoo>
+    <record id="purchase_order_form_line_totals" model="ir.ui.view">
+        <field name="name">purchase.order.form.line.totals</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="attributes">
+                <attribute name="sum">Total Quantity</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='qty_received']" position="attributes">
+                <attribute name="sum">Total Received</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='qty_invoiced']" position="attributes">
+                <attribute name="sum">Total Billed</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal']" position="attributes">
+                <attribute name="sum">Total Subtotal</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="x_studio_po_date" string="PO Date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_line_totals" model="ir.ui.view">
+        <field name="name">sale.order.form.line.totals</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="sum">Total Quantity</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='qty_delivered']" position="attributes">
+                <attribute name="sum">Total Delivered</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='qty_invoiced']" position="attributes">
+                <attribute name="sum">Total Invoiced</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_tree_delivery_city" model="ir.ui.view">
+        <field name="name">sale.order.list.delivery.city</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="x_studio_delivery_ad_city" string="Delivery City" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_form_line_totals" model="ir.ui.view">
+        <field name="name">account.move.form.line.totals</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='quantity']" position="attributes">
+                <attribute name="sum">Total Quantity</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_subtotal']" position="attributes">
+                <attribute name="sum">Total Subtotal</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_form_line_totals" model="ir.ui.view">
+        <field name="name">stock.picking.form.line.totals</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids']/list/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="sum">Total Demand</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_ids']/list/field[@name='quantity']" position="attributes">
+                <attribute name="sum">Total Quantity</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

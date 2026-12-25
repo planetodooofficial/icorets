@@ -11,4 +11,13 @@ patch(PosOrder.prototype, {
             this.to_invoice = true;
         }
     },
+
+    setPartner(partner) {
+        super.setPartner(...arguments);
+        // l10n_in_pos unticks Invoice for B2C customers (no GSTIN / consumer);
+        // keep it ticked so every POS sale is invoiced.
+        if (!this.finalized) {
+            this.setToInvoice(true);
+        }
+    },
 });

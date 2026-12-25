@@ -1,6 +1,6 @@
 {
     'name': 'Icore',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.2',
     'author': 'Geo Technosoft',
     'summary': 'Accessories and product',
     'sequence': -100,
@@ -19,6 +19,7 @@
         'views/purchase_order_view.xml',
         'views/account_move_view.xml',
         'views/stock_picking_view.xml',
+        'views/line_totals_view.xml',
         'views/res_partner_view.xml',
         'views/inherit_stock_warehouse_view.xml',
         'views/forecast_order_view.xml',

@@ -122,6 +122,10 @@ class SaleOrderInherit(models.Model):
 
     def _prepare_invoice(self):
         invoice_vals = super(SaleOrderInherit, self)._prepare_invoice()
+        # Odoo 19 fills the invoice reference ("PO No") with the SO number when
+        # there is no customer reference; keep it empty like in v16.
+        if not self.client_order_ref:
+            invoice_vals['ref'] = ''
         invoice_vals['dispatch_partner_id'] = self.warehouse_id.partner_id.id
         invoice_vals['gstin_id'] = self.gstin_id.id or self.company_id.partner_id.id
         return invoice_vals

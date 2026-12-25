@@ -1,6 +1,6 @@
 {
     'name': 'GTS Account',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.2',
     'summary': 'GTS Account & Indian Localization Features',
     'description': """
 GTS Account module for Odoo 19:
